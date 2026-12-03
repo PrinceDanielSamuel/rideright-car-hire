@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideRight Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="dash.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="demo-banner" id="banner" hidden><b>DEMO MODE</b> · every driver, customer, booking and naira figure marked DEMO is fictional. Nothing here sends a real message or contacts a real person.</div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">RideRight<small>Admin dashboard</small></div>
+    <nav class="nav" id="nav" aria-label="Dashboard sections"></nav>
+    <a class="back" href="index.html">&larr; Back to website</a>
+    <a class="back" href="driver.html">Open driver screen (demo)</a>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="demo-store.js"></script>
+<script>
+(function(){
+'use strict';
+var S=window.RRStore;
+S.autoSeed();
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cls(s){return String(s).replace(/\s+/g,'-')}
+function pill(s){return '<span class="pill p-'+cls(s)+'">'+esc(s)+'</span>'}
+function tag(x){return x&&x.demo?'<span class="tag">DEMO</span>':''}
+function opts(list,sel,all){return (all?'<option value="">'+esc(all)+'</option>':'')+list.map(function(o){return '<option'+(o===sel?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' hr ago';return Math.round(h/24)+' day ago'}
+function money(n){return S.fmt(n)}
+function dateFmt(d){if(!d)return '-';var p=d.split('-');if(p.length!==3)return esc(d);var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return +p[2]+' '+m[+p[1]-1]+' '+p[0]}
+function match(q,arr){q=q.trim().toLowerCase();if(!q)return true;return arr.join(' ').toLowerCase().indexOf(q)>-1}
+var ui={q:{},f:{},openCust:null,editVeh:null,confirmReset:false,msg:''};
+
+var ROUTES=[['overview','Overview'],['drivers','Drivers'],['customers','Customers'],['bookings','Bookings'],['requests','Ride Requests'],['vehicles','Vehicles'],['company','Settings']];
+var cur=null;
+
+/* ---------- sections: each has mount(el) once, update() on data change ---------- */
+var V={};
+
+V.overview={
+ mount:function(el){el.innerHTML='<div class="head"><div><h1>Overview</h1><p id="ovsub"></p></div></div><div class="cards" id="ovc"></div><div class="grid2"><div class="box"><h2>Bookings by status</h2><div id="ovb"></div></div><div class="box"><h2>Drivers by status</h2><div id="ovd"></div></div><div class="box"><h2>Recent activity</h2><ul class="feed" id="ova"></ul></div></div>'},
+ update:function(){
+  var s=S.stats(),dm=S.demoMode()&&S.hasDemo();
+  $('ovsub').textContent=dm?'Showing DEMO data. All figures are fictional.':'Showing only real records from your website requests.';
+  var L=dm?' (DEMO)':'';
+  $('ovc').innerHTML=[['Total bookings',s.totalBookings,''],['Available drivers',s.availableDrivers,'of '+s.totalDrivers+' drivers'],['Active rides',s.activeRides,'in progress now'],['Completed rides',s.completedRides,''],[(dm?'Demo revenue':'Revenue'),money(s.revenue),'completed rides only'+L]].map(function(c){return '<div class="card"><div class="k">'+esc(c[0])+'</div><div class="v">'+esc(c[1])+'</div><div class="s">'+esc(c[2])+'</div></div>'}).join('');
+  function bars(o,order){var mx=Math.max.apply(null,order.map(function(k){return o[k]||0}).concat([1]));return order.map(function(k){var v=o[k]||0;return '<div class="bar"><div>'+esc(k)+'</div><span><i style="width:'+Math.round(v/mx*100)+'%"></i></span><b>'+v+'</b></div>'}).join('')}
+  $('ovb').innerHTML=bars(s.bookingsByStatus,S.BOOKING_STATUSES);
+  $('ovd').innerHTML=bars(s.driversByStatus,S.DRIVER_STATUSES);
+  var a=S.activity();
+  $('ova').innerHTML=a.length?a.slice(0,8).map(function(x){return '<li>'+esc(x.msg)+'<small>'+ago(x.t)+'</small></li>'}).join(''):'<li class="note">No activity yet. Generate demo data in Settings.</li>';
+ }
+};
+
+V.drivers={
+ mount:function(el){
+  el.innerHTML='<div class="head"><div><h1>Drivers</h1><p id="drsub"></p></div></div><div class="sub" id="drch" role="group" aria-label="Filter drivers by availability"></div><div class="tools"><input type="search" id="drq" placeholder="Search name, vehicle, location, status" aria-label="Search drivers"><select id="drl" aria-label="Filter by location"></select><select id="drv" aria-label="Filter by vehicle type"></select></div><p class="note">Change a driver\'s availability with the dropdown in the last column. It saves immediately and updates the driver screen. No notification is sent to anyone.</p><div id="drt"></div>';
+  $('drq').value=ui.q.drivers||'';
+  $('drl').innerHTML=opts(S.LOCATIONS,'','All locations');$('drv').innerHTML=opts(S.VEHICLE_TYPES,'','All vehicle types');
+  $('drl').value=ui.f.drLoc||'';$('drv').value=ui.f.drVeh||'';
+  $('drq').addEventListener('input',function(){ui.q.drivers=this.value;V.drivers.update()});
+  $('drl').addEventListener('change',function(){ui.f.drLoc=this.value;V.drivers.update()});
+  $('drv').addEventListener('change',function(){ui.f.drVeh=this.value;V.drivers.update()});
+  $('drch').addEventListener('click',function(e){var b=e.target.closest('[data-dst]');if(!b)return;ui.f.drSt=b.getAttribute('data-dst');V.drivers.update()});
+  $('drt').addEventListener('change',function(e){var s=e.target.closest('[data-setst]');if(!s)return;var ok=S.setDriverStatus(s.getAttribute('data-setst'),s.value,'admin');toast(ok?'Status saved':'Could not save')});
+ },
+ update:function(){
+  var q=ui.q.drivers||'',st=ui.f.drSt||'',loc=ui.f.drLoc||'',vt=ui.f.drVeh||'',all=S.drivers();
+  var cnt={};S.DRIVER_STATUSES.forEach(function(x){cnt[x]=0});all.forEach(function(d){cnt[d.status]++});
+  var chips=[['','All ('+all.length+')']].concat(S.DRIVER_STATUSES.map(function(x){return [x,(x==='Available'?'Available':x==='Unavailable'?'Unavailable':x==='On a Ride'?'On a ride':'Maintenance')+' ('+cnt[x]+')']}));
+  $('drch').innerHTML=chips.map(function(c){return '<button type="button" class="btn sm'+(st===c[0]?'':' ghost')+'" data-dst="'+esc(c[0])+'" aria-pressed="'+(st===c[0])+'">'+esc(c[1])+'</button>'}).join('');
+  var rows=all.filter(function(d){return (!st||d.status===st)&&(!loc||d.location===loc)&&(!vt||d.vehicleType===vt)&&match(q,[d.name,d.vehicle,d.vehicleType,d.location,d.status,d.id])});
+  $('drsub').textContent=rows.length+' of '+all.length+' drivers';
+  var sel=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-setst');
+  $('drt').innerHTML=table(['ID','Driver','Vehicle','Location','Availability','Updated','Change status'],rows.map(function(d){return '<tr><td>'+esc(d.id)+'</td><td>'+esc(d.name)+tag(d)+'<div class="note">&#9733; '+esc(d.rating||'-')+'</div></td><td>'+esc(d.vehicle)+'<div class="note">'+esc(d.vehicleType)+'</div></td><td>'+esc(d.location)+'</td><td>'+pill(d.status)+'</td><td class="note">'+(d.updated?ago(d.updated):'-')+'</td><td><select class="cell-sel" data-setst="'+esc(d.id)+'" aria-label="Set availability for '+esc(d.name)+'">'+opts(S.DRIVER_STATUSES,d.status)+'</select></td></tr>'}),'No drivers match these filters.');
+  if(sel){var e=document.querySelector('[data-setst="'+sel+'"]');if(e)e.focus()}
+ }
+};
+
+function table(heads,rows,empty){
+  if(!rows.length)return '<div class="tw"><div class="empty">'+esc(empty)+'</div></div>';
+  return '<div class="tw"><table><thead><tr>'+heads.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+
+V.customers={
+ mount:function(el){
+  el.innerHTML='<div class="head"><div><h1>Customers</h1><p id="cusub"></p></div></div><div class="tools"><input type="search" id="cuq" placeholder="Search name, phone, area" aria-label="Search customers"></div><div id="cut"></div>';
+  $('cuq').value=ui.q.customers||'';
+  $('cuq').addEventListener('input',function(){ui.q.customers=this.value;V.customers.update()});
+  $('cut').addEventListener('click',function(e){var b=e.target.closest('[data-cust]');if(!b)return;ui.openCust=ui.openCust===b.getAttribute('data-cust')?null:b.getAttribute('data-cust');V.customers.update()});
+ },
+ update:function(){
+  var q=ui.q.customers||'',bk=S.bookings();
+  var rows=[];
+  S.customers().filter(function(c){return match(q,[c.name,c.phone,c.area,c.id])}).forEach(function(c){
+    var mine=bk.filter(function(b){return b.customerId===c.id});
+    var spent=mine.filter(function(b){return b.status==='Completed'}).reduce(function(a,b){return a+b.price},0);
+    var open=ui.openCust===c.id;
+    rows.push('<tr><td>'+esc(c.name)+tag(c)+'<div class="note">'+esc(c.id)+'</div></td><td>'+esc(c.phone)+'</td><td>'+esc(c.area||'-')+'</td><td>'+mine.length+'</td><td>'+money(spent)+'</td><td><button class="btn ghost sm" data-cust="'+esc(c.id)+'" aria-expanded="'+open+'">'+(open?'Hide history':'Booking history')+'</button></td></tr>');
+    if(open)rows.push('<tr><td colspan="6" style="background:var(--panel2)">'+(mine.length?'<table style="min-width:0"><tbody>'+mine.map(function(b){return '<tr><td>'+esc(b.id)+'</td><td>'+esc(b.service)+'</td><td>'+esc(b.pickup)+' &rarr; '+esc(b.destination)+'</td><td>'+dateFmt(b.date)+'</td><td>'+money(b.price)+'</td><td>'+pill(b.status)+'</td></tr>'}).join('')+'</tbody></table>':'<span class="note">No bookings yet.</span>')+'</td></tr>');
+  });
+  $('cusub').textContent=S.customers().length+' registered customers';
+  $('cut').innerHTML=table(['Customer','Phone','Area','Bookings','Total spent','History'],rows,'No customers to show. Generate demo data in Settings.');
+ }
+};
+
+V.bookings={
+ mount:function(el){
+  el.innerHTML='<div class="head"><div><h1>Bookings</h1><p id="bksub"></p></div></div><div class="tools"><input type="search" id="bkq" placeholder="Search reference, customer, place" aria-label="Search bookings"><select id="bkf" aria-label="Filter by status"></select></div><div id="bkt"></div>';
+  $('bkf').innerHTML=opts(S.BOOKING_STATUSES,'','All statuses');
+  $('bkq').value=ui.q.bookings||'';$('bkf').value=ui.f.bookings||'';
+  $('bkq').addEventListener('input',function(){ui.q.bookings=this.value;V.bookings.update()});
+  $('bkf').addEventListener('change',function(){ui.f.bookings=this.value;V.bookings.update()});
+  $('bkt').addEventListener('change',function(e){var s=e.target.closest('[data-bk]');if(s)S.setBookingStatus(s.getAttribute('data-bk'),s.value)});
+ },
+ update:function(){
+  var q=ui.q.bookings||'',f=ui.f.bookings||'';
+  var rows=S.bookings().slice().sort(function(a,b){return (b.date+b.time)<(a.date+a.time)?-1:1}).filter(function(b){var c=S.customer(b.customerId);return (!f||b.status===f)&&match(q,[b.id,b.pickup,b.destination,b.service,c?c.name:'',b.status])});
+  $('bksub').textContent=rows.length+' of '+S.bookings().length+' bookings';
+  $('bkt').innerHTML=table(['Reference','Customer','Pickup','Destination','Date','Price','Status'],rows.map(function(b){var c=S.customer(b.customerId),d=b.driverId?S.driver(b.driverId):null;
+   return '<tr><td>'+esc(b.id)+tag(b)+'</td><td>'+esc(c?c.name:'-')+'<div class="note">'+esc(b.service)+(d?' · '+esc(d.name):'')+'</div></td><td>'+esc(b.pickup)+'</td><td>'+esc(b.destination)+'</td><td>'+dateFmt(b.date)+(b.time?'<div class="note">'+esc(b.time)+'</div>':'')+'</td><td>'+money(b.price)+(b.demo?'<div class="note">demo price</div>':'')+'</td><td>'+pill(b.status)+'<br><select class="cell-sel" data-bk="'+esc(b.id)+'" aria-label="Change status of '+esc(b.id)+'" style="margin-top:6px;padding:4px 8px">'+opts(S.BOOKING_STATUSES,b.status)+'</select></td></tr>'}),'No bookings match.');
+ }
+};
+
+V.requests={
+ mount:function(el){
+  el.innerHTML='<div class="head"><div><h1>Ride Requests</h1><p id="rqsub"></p></div></div><div id="rqt"></div>';
+  $('rqt').addEventListener('click',function(e){
+   var a=e.target.closest('[data-assign]'),x=e.target.closest('[data-dismiss]');
+   if(a){var id=a.getAttribute('data-assign'),sel=document.querySelector('[data-pick="'+id+'"]');if(!sel||!sel.value){toast('Pick an available driver first');return}var r=S.assignRequest(id,sel.value);toast(r.ok?('Booking '+r.booking.id+' created'):r.msg)}
+   if(x){S.dismissRequest(x.getAttribute('data-dismiss'));toast('Request dismissed')}
+  });
+ },
+ update:function(){
+  var rq=S.requests(),av=S.drivers().filter(function(d){return d.status==='Available'});
+  $('rqsub').textContent=rq.length?rq.length+' customer'+(rq.length>1?'s':'')+' currently requesting a ride':'No open requests';
+  var keep={};document.querySelectorAll('[data-pick]').forEach(function(s){keep[s.getAttribute('data-pick')]=s.value});
+  $('rqt').innerHTML=rq.length?rq.map(function(r){
+   var good=av.filter(function(d){return !r.vehicleType||d.vehicleType===r.vehicleType}),rest=av.filter(function(d){return good.indexOf(d)<0});
+   var o='<option value="">Choose driver</option>'+good.concat(rest).map(function(d){return '<option value="'+esc(d.id)+'"'+(keep[r.id]===d.id?' selected':'')+'>'+esc(d.name)+' · '+esc(d.vehicle)+' · '+esc(d.location)+'</option>'}).join('');
+   var wa=!r.demo&&r.phone?' · <a target="_blank" rel="noopener" href="https://wa.me/'+esc(String(r.phone).replace(/\D/g,'').replace(/^0/,'234'))+'">WhatsApp customer</a>':'';
+   return '<div class="box" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><div><b>'+esc(r.name||'Customer')+'</b>'+tag(r)+' '+pill('Requesting')+'<div class="note">'+esc(r.phone||'')+wa+' · '+ago(r.createdAt)+'</div></div><div class="note">'+esc(r.service)+(r.vehicleType?' · '+esc(r.vehicleType):'')+(r.vehicleName?' · '+esc(r.vehicleName):'')+'</div></div><p style="margin:10px 0">'+esc(r.pickup||'-')+' &rarr; '+esc(r.destination||'-')+(r.date?' · '+dateFmt(r.date):'')+(r.time?' · '+esc(r.time):'')+'</p>'+(r.note?'<p class="note">'+esc(r.note)+'</p>':'')+'<div class="tools" style="margin:0"><select data-pick="'+esc(r.id)+'" aria-label="Driver for '+esc(r.name)+'">'+o+'</select><button class="btn sm" data-assign="'+esc(r.id)+'">Assign driver</button><button class="btn danger sm" data-dismiss="'+esc(r.id)+'">Dismiss</button></div>'+(r.demo?'<div class="note" style="margin-top:8px">DEMO request. Assigning only creates a fictional booking. No message is sent.</div>':'')+'</div>'}).join(''):'<div class="tw"><div class="empty">No customers are requesting a ride right now.<br>Requests from the website form and chat appear here. In demo mode you can generate sample requests in Settings.</div></div>';
+ }
+};
+
+V.vehicles={
+ mount:function(el){
+  el.innerHTML='<div class="head"><div><h1>Vehicles</h1><p id="vhsub"></p></div></div><div class="box" style="margin-bottom:16px"><h2 id="vht">Add a car listing</h2><form id="vhf"><div class="fgrid"><div class="fld"><label for="vn">Car name</label><input id="vn" required maxlength="60" placeholder="e.g. Toyota Venza"></div><div class="fld"><label for="vt">Type</label><select id="vt">'+opts(S.VEHICLE_TYPES,'SUV')+'</select></div><div class="fld"><label for="vs">Seats</label><input id="vs" maxlength="12" value="5"></div><div class="fld"><label for="va">Price from (&#8358;)</label><input id="va" type="number" min="0" step="5000" required></div><div class="fld"><label for="vb">Price to (&#8358;)</label><input id="vb" type="number" min="0" step="5000" required></div></div><button class="btn" id="vsave" type="submit">Add car</button> <button class="btn ghost" id="vcancel" type="button" hidden>Cancel edit</button><p class="note" id="vmsg"></p></form></div><div id="vht2"></div>';
+  $('vhf').addEventListener('submit',function(e){e.preventDefault();
+   var a=+$('va').value,b=+$('vb').value;if(b<a){$('vmsg').textContent='"Price to" must be at least "Price from".';return}
+   var p={name:$('vn').value.trim(),type:$('vt').value,seats:$('vs').value.trim(),priceMin:a,priceMax:b};if(!p.name)return;
+   if(ui.editVeh){S.updateVehicle(ui.editVeh,p);toast('Car updated')}else{S.addVehicle(p);toast('Car added')}
+   ui.editVeh=null;resetVF();
+  });
+  $('vcancel').addEventListener('click',function(){ui.editVeh=null;resetVF()});
+  function resetVF(){$('vhf').reset();$('vt').value='SUV';$('vs').value='5';$('vht').textContent='Add a car listing';$('vsave').textContent='Add car';$('vcancel').hidden=true;$('vmsg').textContent=''}
+  $('vht2').addEventListener('click',function(e){
+   var ed=e.target.closest('[data-vedit]'),rm=e.target.closest('[data-vdel]');
+   if(ed){var v=S.vehicles().filter(function(x){return x.id===ed.getAttribute('data-vedit')})[0];if(!v)return;ui.editVeh=v.id;$('vn').value=v.name;$('vt').value=v.type;$('vs').value=v.seats;$('va').value=v.priceMin;$('vb').value=v.priceMax;$('vht').textContent='Edit '+v.name;$('vsave').textContent='Save changes';$('vcancel').hidden=false;$('vn').focus();window.scrollTo(0,0)}
+   if(rm){var id=rm.getAttribute('data-vdel');if(rm.getAttribute('data-sure')!=='1'){rm.setAttribute('data-sure','1');rm.textContent='Click again to remove';return}S.removeVehicle(id);toast('Car removed')}
+  });
+  $('vht2').addEventListener('change',function(e){var s=e.target.closest('[data-vst]');if(s){S.updateVehicle(s.getAttribute('data-vst'),{status:s.value});toast('Vehicle status updated')}});
+ },
+ update:function(){
+  var vs=S.vehicles();$('vhsub').textContent=vs.length+' car listings · '+vs.filter(function(v){return v.status==='Available'}).length+' available';
+  $('vht2').innerHTML=table(['Car','Type','Seats','Price range','Availability',''],vs.map(function(v){return '<tr><td>'+esc(v.name)+'<div class="note">'+esc(v.id)+'</div></td><td>'+esc(v.type)+'</td><td>'+esc(v.seats)+'</td><td>'+money(v.priceMin)+' to '+money(v.priceMax)+'</td><td>'+pill(v.status)+'<br><select class="cell-sel" data-vst="'+esc(v.id)+'" aria-label="Availability of '+esc(v.name)+'" style="margin-top:6px;padding:4px 8px">'+opts(S.VEHICLE_STATUSES,v.status)+'</select></td><td style="white-space:nowrap"><button class="btn ghost sm" data-vedit="'+esc(v.id)+'">Edit</button> <button class="btn danger sm" data-vdel="'+esc(v.id)+'">Remove</button></td></tr>'}),'No vehicles listed.');
+ }
+};
+
+V.company={
+ mount:function(el){
+  var s=S.settings();
+  el.innerHTML='<div class="head"><div><h1>Settings</h1><p>Company details, contact information and demo mode.</p></div></div><div class="grid2"><div class="box"><h2>Company and contact</h2><form id="cof"><div class="fld"><label for="co1">Company name</label><input id="co1" maxlength="80"></div><div class="fld"><label for="co2">Owner / manager</label><input id="co2" maxlength="80"></div><div class="fld"><label for="co3">Address</label><input id="co3" maxlength="120"></div><div class="fld"><label for="co4">Phone</label><input id="co4" maxlength="30"></div><div class="fld"><label for="co5">WhatsApp number (international, digits only)</label><input id="co5" maxlength="20" inputmode="numeric"></div><div class="fld"><label for="co6">Email (optional)</label><input id="co6" type="email" maxlength="80"></div><div class="fld"><label for="co7">Opening hours</label><input id="co7" maxlength="80"></div><button class="btn" type="submit">Save details</button> <span class="ok" id="comsg"></span></form></div><div class="box"><h2>Demo mode</h2><p class="note">Use this because there are no real drivers or customers yet. Everything generated is fictional and tagged <span class="tag" style="margin:0">DEMO</span>.</p><div class="fld"><label><input type="checkbox" id="dmon"> Show demo data in the dashboard</label></div><div class="tools"><button class="btn" id="dgen">Generate demo data</button><button class="btn danger" id="drst">Reset demo data</button></div><p class="note" id="dnote"></p><p class="note"><b>Generate</b> creates 10 drivers, 20 customers, 15 ride bookings and 4 live requests (and restores them if you changed anything). <b>Reset</b> deletes every demo record and keeps your real website requests and car listings.</p><p class="note">Data is saved in this browser only (localStorage). It is not shared between devices. Demo drivers and customers cannot receive any notification or call.</p></div></div>';
+  var f=[['co1','company'],['co2','owner'],['co3','address'],['co4','phone'],['co5','whatsapp'],['co6','email'],['co7','hours']];
+  f.forEach(function(p){$(p[0]).value=s[p[1]]||''});
+  $('cof').addEventListener('submit',function(e){e.preventDefault();var o={};f.forEach(function(p){o[p[1]]=$(p[0]).value.trim()});o.whatsapp=o.whatsapp.replace(/\D/g,'');S.saveSettings(o);$('co5').value=o.whatsapp;$('comsg').textContent='Saved.';setTimeout(function(){$('comsg').textContent=''},2500)});
+  $('dmon').addEventListener('change',function(){S.setDemoMode(this.checked)});
+  $('dgen').addEventListener('click',function(){S.generateDemo();ui.confirmReset=false;toast('Demo data generated')});
+  $('drst').addEventListener('click',function(){
+   if(!ui.confirmReset){ui.confirmReset=true;V.company.update();return}
+   S.resetDemo();ui.confirmReset=false;toast('Demo data reset');
+  });
+ },
+ update:function(){
+  $('dmon').checked=S.demoMode();
+  var st=S.stats();$('dnote').textContent=S.hasDemo()?'Demo data is loaded.':'No demo data loaded yet.';
+  $('drst').textContent=ui.confirmReset?'Click again to confirm reset':'Reset demo data';
+  $('drst').disabled=!S.hasDemo()&&!ui.confirmReset;
+ }
+};
+
+/* ---------- router ---------- */
+function route(){
+  var h=(location.hash||'').replace('#','');if(!V[h])h='overview';
+  var changed=cur!==h;cur=h;
+  if(changed){ui.confirmReset=false;$('main').innerHTML='';V[h].mount($('main'));}
+  V[h].update();navUpdate();
+}
+function navUpdate(){
+  var s=S.stats();var counts={drivers:S.drivers().length,customers:S.customers().length,bookings:S.bookings().length,requests:S.requests().length,vehicles:S.vehicles().length};
+  $('nav').innerHTML=ROUTES.map(function(r){var n=counts[r[0]];return '<a href="#'+r[0]+'"'+(cur===r[0]?' class="on" aria-current="page"':'')+'>'+esc(r[1])+(n!=null&&n>0?'<span class="n">'+n+'</span>':'')+'</a>'}).join('');
+  $('banner').hidden=!S.demoMode();
+}
+var lastAct=0;
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3200)}
+window.RRAdmin={toast:toast,esc:esc};
+S.subscribe(function(){
+  if(V[cur])V[cur].update();navUpdate();
+  var a=S.activity();if(a.length&&a[0].t>lastAct){lastAct=a[0].t;if(window.RRAdmin._live)toast(a[0].msg)}
+});
+var a0=S.activity();lastAct=a0.length?a0[0].t:0;
+window.addEventListener('hashchange',route);
+route();
+window.RRAdmin._live=true;
+})();
+</script>
+</body>
+</html>

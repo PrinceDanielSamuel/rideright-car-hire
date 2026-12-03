@@ -1,0 +1,550 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>RideRight Car Hire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-screen hero, headline left, chrome form right, quiet glass sections below. Single dark look by design. */
+:root{--bg:#050504;--card:rgba(20,15,6,.68);--fg:#fbf6e9;--muted:#b9ac8a;--line:rgba(230,184,63,.24);--gold:#e6b83f;--gold-hi:#ffe08a;--gold-deep:#b0791a;--ink:#140e00;--bad:#ff9a8f;color-scheme:dark;
+--display:'Space Grotesk',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif}
+html{scroll-behavior:smooth;background:var(--bg)}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(90% 70% at 80% 20%,#2b1e05 0,transparent 65%),radial-gradient(70% 60% at 0 100%,#1a1204 0,transparent 70%),var(--bg)}
+.scene>*{position:absolute}
+#chrome,#dust{inset:0;width:100%;height:100%}
+.halo{width:90vmin;height:90vmin;left:var(--hx,70%);top:var(--hy,48%);translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(235,175,45,.34),rgba(150,100,12,.14) 40%,transparent 68%);animation:breathe 11s ease-in-out infinite alternate}
+.rays{inset:-30%;background:repeating-conic-gradient(from 200deg at 78% 8%,transparent 0 7deg,rgba(255,214,120,.055) 10deg,transparent 14deg 23deg);-webkit-mask:radial-gradient(circle at 70% 25%,#000,transparent 60%);mask:radial-gradient(circle at 70% 25%,#000,transparent 60%);animation:sway 18s ease-in-out infinite alternate}
+.light{width:50vmax;height:50vmax;left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(255,200,80,.12),transparent 65%);transform:translate(calc(var(--mx,70vw) - 25vmax),calc(var(--my,30vh) - 25vmax))}
+.shade{inset:0;background:linear-gradient(90deg,rgba(5,5,7,.8),transparent 60%);opacity:1}
+.flat .halo{width:62vmin;height:62vmin;border-radius:42% 58% 55% 45%/52% 40% 60% 48%;background:radial-gradient(circle at 35% 25%,#fff 0,#ffe08a 6%,#9a6a10 24%,#0a0803 52%,#c8952a 78%,#0b0905);box-shadow:0 0 120px rgba(235,175,45,.5)}
+@keyframes breathe{to{opacity:.65;scale:1.08}}
+@keyframes sway{to{transform:rotate(4deg)}}
+.page{position:relative;z-index:1}
+.wrap{max-width:78rem;margin:0 auto;padding-left:max(clamp(20px,5vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,56px),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.4vw,7.6rem);line-height:.94;letter-spacing:-.045em;max-width:8.5em}
+h1 span{display:block;background:linear-gradient(100deg,#fff 20%,#ffe08a 55%,#e6b83f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:1.5rem}
+h3{font-size:1.3rem;letter-spacing:-.01em}
+p{margin:.5rem 0}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero>.wrap{width:100%}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:22px;border-bottom:1px solid var(--line)}
+.logo{font:700 1.05rem var(--display);letter-spacing:.22em;text-transform:uppercase}
+nav div:last-child{display:flex;gap:26px}
+nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+nav a:hover{color:var(--fg)}
+.lead{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:3rem;will-change:transform}
+.tag{font:500 .72rem var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.lead .desc{max-width:27rem;color:var(--muted);font-size:1.08rem;margin:1.6rem 0 2.2rem}
+.coords{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:18px 84px;border-top:1px solid var(--line);font:500 .68rem var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;background:var(--fg);color:var(--ink);border:1px solid transparent;border-radius:99px;padding:.95rem 1.7rem;font:700 .92rem var(--body);text-decoration:none;cursor:pointer;transition:color .3s,box-shadow .3s,translate .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));translate:0 102%;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{color:var(--ink);translate:0 -2px;box-shadow:0 10px 40px rgba(235,175,45,.45)}
+.btn:hover::before{translate:0 0}
+section{padding-block:clamp(4rem,9vw,7rem) 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px}
+.item,form,details,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.item{padding:1.8rem;transition:border-color .3s,translate .3s}
+.item:hover{border-color:var(--gold);translate:0 -4px}
+.item p{color:var(--muted)}
+.panel{padding:1.2rem 1.5rem;margin-top:16px}ol.panel{padding-left:2.8rem;margin:0;display:grid;gap:.8rem}
+ol li::marker{color:var(--gold);font-weight:700}
+form{padding:clamp(1.2rem,3vw,2rem);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:.88rem;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;font-size:1rem;width:100%;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:#0b0803;color:var(--fg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{border:1px dashed var(--gold);border-radius:10px;padding:.8rem}
+#err{color:var(--bad);font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:1rem;border-radius:10px;border:1px solid var(--line);background:#0b0803}
+details{padding:1.1rem 1.4rem;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
+footer{margin-top:5rem;margin-bottom:6rem;color:var(--muted)}
+@media (max-width:760px){.lead{justify-content:flex-end;padding-block:38vh 2rem}.shade{background:linear-gradient(0deg,rgba(5,5,7,.88) 25%,transparent 70%)}.coords span:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo,.rays{animation:none}*{transition:none!important}}
+
+/* assistant */
+.cb-fab{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:.85rem 1.25rem;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:var(--ink);font:700 .95rem var(--body);cursor:pointer;box-shadow:0 10px 36px rgba(235,175,45,.4);transition:translate .3s,box-shadow .3s}
+.cb-fab:hover{translate:0 -3px;box-shadow:0 14px 44px rgba(235,175,45,.6)}
+#cb{position:fixed;z-index:21;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px));height:min(620px,calc(100svh - 24px - env(safe-area-inset-top,0px)));display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line);background:rgba(10,8,4,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(110deg,#17110a,#4d3508);border-bottom:1px solid var(--line)}
+.cb-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:var(--ink);font:700 1.1rem var(--display)}
+.cb-title{flex:1;display:grid;line-height:1.25}.cb-title small{color:#e8d9a8;font-size:.75rem}
+#cb-x{border:0;background:none;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;padding:0 4px}
+.cb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cb-msg{max-width:86%;padding:.65rem .9rem;border-radius:16px;font-size:.93rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.cb-msg.bot{align-self:flex-start;background:#18130a;border:1px solid var(--line);border-bottom-left-radius:5px}
+.cb-msg.me{align-self:flex-end;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:var(--ink);border-bottom-right-radius:5px}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.cb-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px;max-height:34%;overflow-y:auto}
+.cb-chip{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:.5rem .95rem;font:500 .85rem var(--body);cursor:pointer;text-decoration:none;transition:background .25s,border-color .25s}
+.cb-chip:hover{background:rgba(230,184,63,.16);border-color:var(--gold)}
+.cb-chip.wa{background:var(--fg);color:#07071a;font-weight:700;border-color:transparent}
+.cb-form{display:flex;gap:8px;padding:10px 12px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cb-form input{flex:1;border-radius:99px;padding:.7rem 1rem}
+.cb-send{border:0;border-radius:50%;width:44px;height:44px;flex:none;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:var(--ink);font-size:1.2rem;cursor:pointer}
+.cb-note{margin:0;padding:0 16px 10px;text-align:center;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){#cb{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.typing span{animation:none}}
+
+/* cars explorer */
+.muted{color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.tab{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:16px;padding:.7rem 1.1rem .7rem .8rem;font:700 1rem var(--display);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .25s,background .25s,translate .25s}
+.tab svg{width:64px;height:26px}
+.tab:hover{translate:0 -2px;border-color:var(--gold)}
+.tab[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(100deg,rgba(255,224,138,.22),rgba(176,121,26,.28))}
+.veh{display:grid;gap:10px;align-content:start}
+.veh .pic{background:radial-gradient(60% 70% at 50% 85%,rgba(230,184,63,.28),transparent 70%);border-radius:12px;padding:.4rem .2rem 0}
+.veh .pic svg{display:block;width:100%;height:auto;aspect-ratio:300/110;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.veh .pic.photo{position:relative;padding:0;background:none;overflow:hidden;border-radius:12px}
+.veh .pic.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 55%}
+.veh .next{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:.3rem .75rem;background:rgba(8,6,2,.78);color:var(--gold-hi);font:600 .78rem var(--body);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr))}
+.veh .price{display:grid;gap:2px}.veh .price small{font:500 .7rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.veh .price b{font:700 1.1rem var(--display);white-space:nowrap;letter-spacing:-.01em;color:#fff}
+.paymsg{min-height:1.4em;font-weight:700;color:var(--gold-hi)}.paymsg.err{color:var(--bad)}.payrow{display:flex;flex-wrap:wrap;gap:12px}
+.veh h3{color:var(--fg)}
+.veh .seat{justify-self:start;font:500 .72rem var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:.2rem .7rem}
+.veh .btn{justify-self:start;padding:.65rem 1.2rem;font-size:.85rem}
+@keyframes rise{from{opacity:.0;translate:0 10px}}
+.veh{animation:rise .35s ease both}
+</style>
+
+<div class="scene" aria-hidden="true">
+ <div class="rays"></div><div class="halo"></div><canvas id="chrome"></canvas><canvas id="dust"></canvas><div class="light"></div><div class="shade"></div>
+</div>
+<div class="page">
+<header class="hero">
+ <div class="wrap"><nav><div class="logo">RideRight</div><div><a href="#services">Services</a><a href="#cars">Cars</a><a href="#drivers">Drivers</a><a href="#request">Book</a></div></nav></div>
+ <div class="wrap lead">
+  <div class="tag">Chauffeur car hire / Benin City</div>
+  <h1>Your car comes <span>with a driver.</span></h1>
+  <p class="desc">Airport pickups, weddings and daily hire. December is our busiest month, so send your date and address early.</p>
+  <a class="btn" href="#request">Request a car</a>
+ </div>
+ <div class="wrap"><div class="coords"><span>6.34&deg; N &nbsp;5.63&deg; E</span><span>Airport Road</span><span>Scroll to explore</span></div></div>
+</header>
+<main class="wrap">
+<section id="services"><h2>Services</h2><div class="grid">
+ <div class="item"><h3>Airport pickup</h3><p>Send your flight date, flight time and drop-off address.</p></div>
+ <div class="item"><h3>Wedding hire</h3><p>Convoys of 3 to 5 cars. A staff member handles every wedding request.</p></div>
+ <div class="item"><h3>Daily hire</h3><p>A car and driver for errands, meetings or visits around town.</p></div>
+</div></section>
+
+<section id="cars"><h2>Cars</h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="vb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e6b83f"/><stop offset=".75" stop-color="#9a6a10"/><stop offset="1" stop-color="#3a2605"/></linearGradient>
+<linearGradient id="vw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2c10"/><stop offset=".5" stop-color="#0a0803"/><stop offset="1" stop-color="#2a1d08"/></linearGradient>
+<radialGradient id="vr"><stop offset="0" stop-color="#fff4cc"/><stop offset=".6" stop-color="#c8a24a"/><stop offset="1" stop-color="#5a4210"/></radialGradient>
+<symbol id="v-sedan" viewBox="0 0 300 110"><path fill="url(#vb)" d="M12 78Q12 66 28 62L80 54Q104 28 142 26H190Q220 28 238 52L270 58Q290 62 290 76V84Q290 90 282 90H18Q12 90 12 84Z"/><path fill="url(#vw)" d="M96 54Q112 34 142 33H186Q208 35 222 54Z"/><path stroke="#c8952a" stroke-width="3" d="M152 33V54"/><path fill="#fff" opacity=".22" d="M30 64L82 56Q106 32 142 28H190Q214 30 230 46Q200 36 150 38Q100 40 30 64Z"/><path fill="#fff6c8" d="M276 66L289 69V76L277 75Z"/><rect x="12" y="68" width="7" height="9" rx="2" fill="#ff5a6e"/><g fill="#04050f"><circle cx="70" cy="88" r="21"/><circle cx="232" cy="88" r="21"/></g><g fill="#0b0d1c" stroke="#e6b83f" stroke-width="2"><circle cx="70" cy="90" r="16"/><circle cx="232" cy="90" r="16"/></g><g fill="url(#vr)"><circle cx="70" cy="90" r="8"/><circle cx="232" cy="90" r="8"/></g></symbol>
+<symbol id="v-exec" viewBox="0 0 300 110"><path fill="url(#vb)" d="M8 80Q8 70 24 66L82 58Q112 34 152 32H196Q230 34 250 58L282 64Q296 68 296 78V84Q296 90 288 90H16Q8 90 8 84Z"/><path fill="url(#vw)" d="M100 58Q122 40 152 38H192Q220 40 236 58Z"/><path stroke="#c8952a" stroke-width="3" d="M158 38V58"/><path fill="#fff" opacity=".22" d="M26 68L84 60Q114 36 152 34H196Q224 36 242 52Q206 42 152 44Q100 46 26 68Z"/><path fill="#fff6c8" d="M282 70L295 73V79L283 78Z"/><rect x="8" y="72" width="8" height="8" rx="2" fill="#ff5a6e"/><g fill="#04050f"><circle cx="66" cy="88" r="21"/><circle cx="238" cy="88" r="21"/></g><g fill="#0b0d1c" stroke="#e6b83f" stroke-width="2"><circle cx="66" cy="90" r="16"/><circle cx="238" cy="90" r="16"/></g><g fill="url(#vr)"><circle cx="66" cy="90" r="8"/><circle cx="238" cy="90" r="8"/></g></symbol>
+<symbol id="v-suv" viewBox="0 0 300 110"><path fill="url(#vb)" d="M10 82V56Q10 46 24 44L70 40L92 22Q96 18 104 18H218Q232 18 240 28L262 50L284 56Q292 60 292 72V84Q292 92 284 92H16Q10 92 10 84Z"/><path fill="url(#vw)" d="M98 42L112 25H150V42Z"/><path fill="url(#vw)" d="M156 25H214Q222 25 228 32L242 46H156Z"/><path stroke="#e6b83f" stroke-width="2" d="M100 17H216" opacity=".7"/><path fill="#fff" opacity=".2" d="M24 46L70 42L92 24Q96 20 104 20H218Q230 20 238 30Q150 26 24 46Z"/><path fill="#fff6c8" d="M278 60L291 64V72L279 71Z"/><rect x="10" y="62" width="7" height="12" rx="2" fill="#ff5a6e"/><g fill="#04050f"><circle cx="72" cy="90" r="23"/><circle cx="228" cy="90" r="23"/></g><g fill="#0b0d1c" stroke="#e6b83f" stroke-width="2"><circle cx="72" cy="92" r="18"/><circle cx="228" cy="92" r="18"/></g><g fill="url(#vr)"><circle cx="72" cy="92" r="9"/><circle cx="228" cy="92" r="9"/></g></symbol>
+<symbol id="v-suv2" viewBox="0 0 300 110"><path fill="url(#vb)" d="M10 84V50Q10 40 22 38L40 36L58 18H238Q250 18 256 28L266 44L286 50Q294 54 294 66V86Q294 94 286 94H18Q10 94 10 86Z"/><path fill="url(#vw)" d="M62 38L74 23H116V38Z"/><path fill="url(#vw)" d="M122 23H170V38H122Z"/><path fill="url(#vw)" d="M176 23H236Q244 23 248 30L256 40H176Z"/><path stroke="#e6b83f" stroke-width="2" d="M62 15H236" opacity=".7"/><path fill="#fff" opacity=".2" d="M22 40L40 38L58 20H238Q248 20 254 30Q140 24 22 40Z"/><path fill="#fff6c8" d="M280 56L293 60V68L281 67Z"/><rect x="10" y="58" width="7" height="14" rx="2" fill="#ff5a6e"/><g fill="#04050f"><circle cx="72" cy="92" r="24"/><circle cx="232" cy="92" r="24"/></g><g fill="#0b0d1c" stroke="#e6b83f" stroke-width="2"><circle cx="72" cy="94" r="19"/><circle cx="232" cy="94" r="19"/></g><g fill="url(#vr)"><circle cx="72" cy="94" r="9"/><circle cx="232" cy="94" r="9"/></g></symbol>
+</defs></svg>
+<p class="muted">Tap a car type to see examples. Tap a photo to see another view. The office confirms the exact car for your date.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Car type"></div>
+<div class="grid" id="models" aria-live="polite"></div>
+<p class="panel" id="cnote" hidden><strong>Convoy packages:</strong> 3 cars about &#8358;500,000 &ndash; &#8358;900,000. 5 cars with a chase car about &#8358;1,000,000 &ndash; &#8358;1,500,000. Extra hours about &#8358;20,000 each.</p>
+<p class="panel">All cars come with a driver. We do not offer self-drive. Airport pickup is about &#8358;60,000 &ndash; &#8358;100,000 per trip. The office checks the schedule before any car is confirmed.</p>
+<p class="panel muted">These prices are sample market rates from online Nigerian listings, mostly Lagos, shown for this class project. Real prices depend on the date, hours and distance, and the office confirms the price.</p>
+<details><summary>Where the prices come from</summary>
+<p>Saloon, SUV, premium SUV and airport rates: <a href="https://www.finelib.com/knowledge/prices/travel/Finelib-Prices-Car-Hire-Nigeria-Reference-v2-zip-safe.html" target="_blank" rel="noopener">Finelib car hire prices</a>, October 2026.</p>
+<p>Wedding packages and convoys: <a href="https://www.muvment.ng/blog/wedding-car-hire-in-lagos-2026-prices-top-cars-booking-tips-mv9by4" target="_blank" rel="noopener">Muvment wedding car hire guide</a>, June 2026.</p>
+<p>Limousine day rates: <a href="https://www.brainexpress.com.ng/limousine-for-hire-in-lagos/" target="_blank" rel="noopener">Brain Express limousine hire</a>.</p>
+<p>The Honda Accord and Lexus RX use the rate for their class, because the sources do not list them by name.</p></details></section>
+
+<section id="drivers"><style>
+#drgrid .item{padding:1.1rem 1.3rem}#drgrid h3{margin:0 0 .2rem;font-size:1.05rem}#drgrid p{margin:0;font-size:.9rem}
+#drgrid .on{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font:600 .78rem var(--body);color:#7fd69a}
+#drgrid .on:before{content:"";width:8px;height:8px;border-radius:50%;background:#7fd69a;box-shadow:0 0 8px #7fd69a}
+#drgrid .demo{font:700 .62rem var(--display);letter-spacing:.12em;color:#1a1403;background:var(--gold-hi);border-radius:5px;padding:1px 6px;margin-left:.4rem;vertical-align:middle}
+</style><h2>Active drivers</h2><p id="drlead" style="color:var(--muted);margin:0 0 16px"></p><div class="grid four" id="drgrid"></div></section>
+<section><h2>How booking works</h2><ol class="panel">
+ <li>Fill in the form with your date, time and address.</li>
+ <li>Send it to our office on WhatsApp.</li>
+ <li>The office checks the schedule.</li>
+ <li>A staff member replies. Your booking is not confirmed until then.</li>
+ <li>Once the office confirms, pay your deposit below.</li>
+</ol></section>
+
+<section id="request"><h2>Request a car</h2>
+<form id="f" novalidate>
+ <div class="row">
+  <label>Your name<input id="name" required></label>
+  <label>Phone number<input id="phone" type="tel" required></label>
+ </div>
+ <div class="row">
+  <label>Service<select id="service"><option>Airport pickup</option><option>Wedding hire</option><option>Daily hire</option></select></label>
+  <label id="carBox">Car type<select id="car"><option>Saloon</option><option>SUV</option><option>Not sure</option></select></label>
+  <label id="countBox" hidden>Number of cars<select id="count"><option>3</option><option>4</option><option>5</option></select></label>
+ </div>
+ <div class="row">
+  <label>Date<input id="date" type="date" required></label>
+  <label><span id="timeLabel">Flight arrival time</span><input id="time" type="time" required></label>
+ </div>
+ <label id="flightBox">Flight number (optional)<input id="flight"></label>
+ <label><span id="addrLabel">Drop-off address</span><input id="address" required></label>
+ <label>Anything else? (optional)<textarea id="extra" rows="3"></textarea></label>
+ <div class="note" id="human" hidden></div>
+ <div id="err" role="alert"></div>
+ <div><button class="btn" type="submit">Prepare my request</button></div>
+</form>
+<div id="out" hidden>
+ <h3 style="margin-top:1.2rem">Your request is ready, but not sent yet</h3>
+ <p>Tap Send on WhatsApp, then press send inside WhatsApp. No car is confirmed until the office replies.</p>
+ <pre id="msg"></pre>
+ <a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/2348052052880">Send on WhatsApp</a> <button class="btn" id="copy" type="button">Copy request</button>
+ <p>WhatsApp: <strong>0805 205 2880</strong></p>
+</div></section>
+
+<section id="pay"><h2>Pay your deposit</h2>
+<p class="muted">Pay only after the office has confirmed your car on WhatsApp. The deposit is &#8358;20,000.</p>
+<form id="payf" novalidate>
+ <div class="row">
+  <label>Your name<input id="pname" autocomplete="name"></label>
+  <label>Email address<input id="pemail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+ </div>
+ <div id="paymsg" role="status" aria-live="polite" class="paymsg"></div>
+ <div class="payrow"><button class="btn" type="submit">Pay &#8358;20,000 deposit</button> <a class="btn" id="paywa" target="_blank" rel="noopener" href="https://wa.me/2348052052880" hidden>Tell the office on WhatsApp</a></div>
+</form></section>
+<section><h2>Questions</h2>
+ <details open><summary>Do you have drivers?</summary><p>Yes. Every car comes with a driver. There is no self-drive.</p></details>
+ <details><summary>Do you do airport pickup?</summary><p>Yes. Include your flight arrival time in your request.</p></details>
+ <details><summary>Can I book cars for a wedding?</summary><p>You can request a convoy of 3 to 5 cars. A staff member checks the schedule and replies.</p></details>
+</section>
+<button class="cb-fab" id="cb-fab" type="button" aria-expanded="false" aria-controls="cb"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>Chat with us</button>
+<div id="cb" hidden role="dialog" aria-label="RideRight assistant">
+ <div class="cb-head"><div class="cb-av">R</div><div class="cb-title"><strong>RideRight Assistant</strong><small>Automated. Replies instantly.</small></div><button id="cb-x" type="button" aria-label="Close chat">&times;</button></div>
+ <div id="cb-log" class="cb-log" role="log" aria-live="polite"></div>
+ <div id="cb-chips" class="cb-chips"></div>
+ <form id="cb-form" class="cb-form" autocomplete="off"><input id="cb-input" aria-label="Type your message" placeholder="Type your message"><button class="cb-send" type="submit" aria-label="Send">&rarr;</button></form>
+ <p class="cb-note">Automated assistant. Staff confirm every booking.</p>
+</div>
+<footer class="panel">RideRight Car Hire · Airport Road, Benin City<br>WhatsApp: <a style="color:var(--gold-hi)" target="_blank" rel="noopener" href="https://wa.me/2348052052880">0805 205 2880</a><br>Class capstone demo website. · <a style="color:var(--gold-hi)" href="admin.html">Staff</a></footer>
+<script src="demo-store.js"></script>
+<script>
+(function(){
+ var sec=document.getElementById('drivers'),S=window.RRStore;
+ if(!S){sec.hidden=true;return}
+ try{S.autoSeed()}catch(_){}
+ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function draw(){
+  var all=S.drivers(),av=all.filter(function(d){return d.status==='Available'});
+  sec.hidden=!all.length;
+  var demo=all.some(function(d){return d.demo});
+  document.getElementById('drlead').textContent=av.length+' of '+all.length+' drivers are active right now.'+(demo?' These are demo drivers for the class project.':'')+' Send a request and the office will confirm the car and driver for your date.';
+  document.getElementById('drgrid').innerHTML=av.length?av.map(function(d){return '<div class="item"><h3>'+esc(d.name)+(d.demo?'<span class="demo">DEMO</span>':'')+'</h3><p>'+esc(d.vehicle)+'<br>Near '+esc(d.location)+'</p><span class="on">Active now</span></div>'}).join(''):'<div class="item"><p>No drivers are active right now. Send a request and the office will arrange one.</p></div>';
+ }
+ S.subscribe(draw);draw();
+})();
+</script>
+
+</main>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
+$('date').min=today();
+function update(){
+ const s=$('service').value,air=s==='Airport pickup',wed=s==='Wedding hire';
+ $('countBox').hidden=!wed;$('carBox').hidden=wed;$('flightBox').hidden=!air;
+ $('timeLabel').textContent=air?'Flight arrival time':'Pickup time';
+ $('addrLabel').textContent=air?'Drop-off address':'Pickup address';
+ const same=$('date').value===today();
+ $('human').hidden=!(wed||same);
+ $('human').textContent=(same?'Same-day request':'Wedding convoy')+': a staff member must handle this. The office will check the schedule and reply.';
+}
+$('f').addEventListener('input',()=>{update();$('out').hidden=true;$('err').textContent=''});
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const missing=['name','phone','date','time','address'].find(i=>!$(i).value.trim());
+ if(missing){$('err').textContent='Please fill in your name, phone number, date, time and address.';$(missing).focus();return}
+ if($('date').value<today()){$('err').textContent='That date has passed. Choose today or a later date.';return}
+ const s=$('service').value,wed=s==='Wedding hire',air=s==='Airport pickup';
+ $('msg').textContent=['RideRight car request',
+  'Name: '+$('name').value,'Phone: '+$('phone').value,'Service: '+s,
+  wed?'Number of cars: '+$('count').value:'Car type: '+$('car').value,
+  'Date: '+$('date').value,(air?'Flight arrival time: ':'Pickup time: ')+$('time').value,
+  air&&$('flight').value?'Flight number: '+$('flight').value:'',
+  (air?'Drop-off address: ':'Pickup address: ')+$('address').value,
+  $('extra').value?'Notes: '+$('extra').value:'',
+  (wed||$('date').value===today())?'NEEDS STAFF ATTENTION':'',
+  'Please check the schedule and reply.'].filter(Boolean).join('\n');
+ $('wa').href='https://wa.me/2348052052880?text='+encodeURIComponent($('msg').textContent);
+ try{window.RRStore&&RRStore.addRequest({source:'form',name:$('name').value.trim(),phone:$('phone').value.trim(),service:s,vehicleType:(!wed&&/^(SUV|Saloon)$/.test($('car').value))?$('car').value:'',vehicleName:wed?($('count').value+' cars'):'',pickup:air?'Benin Airport':$('address').value.trim(),destination:air?$('address').value.trim():'',date:$('date').value,time:$('time').value,note:[air&&$('flight').value?'Flight '+$('flight').value:'',$('extra').value].filter(Boolean).join('. ')})}catch(_){}
+ $('out').hidden=false;$('copy').textContent='Copy request';$('out').scrollIntoView();
+});
+$('copy').onclick=()=>{
+ const fallback=()=>{getSelection().selectAllChildren($('msg'));$('copy').textContent='Text selected, copy it now'};
+ navigator.clipboard?navigator.clipboard.writeText($('msg').textContent).then(()=>$('copy').textContent='Copied',fallback):fallback();
+};
+
+
+// ---- background: liquid chrome form (raw WebGL, no library) and drifting dust ----
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('chrome'),gl=cv.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
+const VS=`attribute vec3 p;uniform float t,s,asp;uniform vec2 c,m;varying vec3 n,w;
+float f(vec3 d){return 1.+.17*sin(2.3*d.x+1.7*sin(1.9*d.y+t*.31)+t*.23)+.13*sin(2.9*d.y+1.5*sin(2.2*d.z-t*.27))+.09*sin(3.6*d.z+2.*d.x+t*.19);}
+mat3 ry(float a){return mat3(cos(a),0,-sin(a),0,1,0,sin(a),0,cos(a));}
+mat3 rx(float a){return mat3(1,0,0,0,cos(a),sin(a),0,-sin(a),cos(a));}
+void main(){vec3 d=normalize(p),u=normalize(cross(d,abs(d.y)<.99?vec3(0,1,0):vec3(1,0,0))),v=cross(d,u);
+vec3 a=d*f(d),b=normalize(d+u*.01),e=normalize(d+v*.01);b*=f(b);e*=f(e);
+mat3 R=rx(.35+m.y*.22)*ry(t*.07+m.x*.4);n=R*normalize(cross(b-a,e-a));w=R*a;
+float k=1./(1.-w.z*.16);gl_Position=vec4(c.x+w.x*s*k/asp,c.y+w.y*s*k,-w.z*.4,1.);}`;
+const FS=`precision mediump float;varying vec3 n,w;uniform float ft;uniform vec2 fm;
+float band(vec3 r,vec3 d,float k){return pow(max(dot(r,normalize(d)),0.),k);}
+void main(){vec3 N=normalize(n),V=vec3(0,0,1),r=reflect(-V,N);
+vec3 col=vec3(.012,.01,.006)+vec3(.13,.085,.02)*(r.y*.5+.5);
+col+=vec3(1.,.72,.18)*band(r,vec3(-.9+fm.x*.5,.25+fm.y*.4,.25),5.)*1.15;
+col+=vec3(.78,.4,.07)*band(r,vec3(.9,-.35,.2),4.);
+col+=vec3(1.,.96,.82)*band(r,vec3(.25+fm.x*.6,.85+fm.y*.3,.45),40.)*1.3;
+col+=vec3(1.,.85,.5)*smoothstep(.07,0.,abs(r.y+.12*sin(r.x*3.+ft*.15)-.28))*.55;
+col+=vec3(.62,.36,.08)*smoothstep(.05,0.,abs(r.y+.55))*.6;
+float rim=pow(1.-max(N.z,0.),3.);col+=mix(vec3(.9,.6,.12),vec3(1.,.82,.4),N.x*.5+.5)*rim;
+gl_FragColor=vec4(pow(col,vec3(.92)),1.);}`;
+let U,count=0;
+if(gl){
+ const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+ const N=innerWidth<760?90:140,M=N*2,pos=[],idx=[];
+ for(let i=0;i<=N;i++){const a=Math.PI*i/N;for(let j=0;j<=M;j++){const b=2*Math.PI*j/M;pos.push(Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b))}}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const k=i*(M+1)+j;idx.push(k,k+1,k+M+1,k+1,k+M+2,k+M+1)}
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+ const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,3,gl.FLOAT,false,0,0);
+ gl.enable(gl.DEPTH_TEST);count=idx.length;
+ U=Object.fromEntries(['t','s','asp','c','m','ft','fm'].map(k=>[k,gl.getUniformLocation(pr,k)]));
+}
+const dust=$('dust'),dx=dust.getContext('2d');
+const dots=Array.from({length:innerWidth<760?60:130},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1,p:Math.random()*7}));
+let W,H,mx=0,my=0,tx=0,ty=0;
+function size(){
+ W=innerWidth;H=dust.clientHeight||innerHeight;const r=Math.min(devicePixelRatio||1,1.5);
+ for(const c of [cv,dust]){c.width=W*r;c.height=H*r}
+ dx.setTransform(r,0,0,r,0,0);if(gl)gl.viewport(0,0,cv.width,cv.height);
+}
+function frame(ms){
+ const t=still?8:ms/1000,sc=Math.min(scrollY/H,1.5),small=W<760;
+ mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+ const px=(small?.62:.77)+mx*.018,py=(small?.29:.5)+my*.018-sc*.12;
+ const rad=small?Math.min(W*.34,H*.2):Math.min(W*.172,H*.31);
+ const root=document.documentElement.style;root.setProperty('--hx',px*100+'%');root.setProperty('--hy',py*100+'%');
+ if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(U.t,t);gl.uniform1f(U.s,rad*2/H*(1+sc*.12));gl.uniform1f(U.asp,W/H);
+  gl.uniform1f(U.ft,t);gl.uniform2f(U.fm,mx,-my);
+  gl.uniform2f(U.c,px*2-1,1-py*2);gl.uniform2f(U.m,mx,-my);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+ cv.style.opacity=1-Math.min(sc,1)*.65;
+ dx.clearRect(0,0,W,H);
+ for(const d of dots){
+  const x=((d.x+t*.004*d.z)%1)*W+mx*22*d.z+Math.sin(t*.3+d.p)*8;
+  const y=(((d.y-t*.006*d.z-sc*.18*d.z)%1+1)%1)*H+my*22*d.z;
+  dx.fillStyle=`rgba(255,214,140,${.12+d.z*.45*(.7+.3*Math.sin(t+d.p))})`;
+  dx.beginPath();dx.arc(x,y,d.z*1.5,0,7);dx.fill();
+ }
+ document.querySelector('.lead').style.transform=`translateY(${still?0:Math.min(scrollY,H)*.14}px)`;
+ if(!still)requestAnimationFrame(frame);
+}
+addEventListener('pointermove',e=>{if(still)return;tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;
+ document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
+addEventListener('resize',()=>{size();if(still)frame(0)});
+cv.addEventListener('webglcontextlost',()=>cv.hidden=true);
+if(!gl||!gl.getParameter(gl.CURRENT_PROGRAM))document.querySelector('.scene').classList.add('flat');
+size();requestAnimationFrame(frame);
+if(still)addEventListener('scroll',()=>frame(0),{passive:true});
+// ---- cars explorer ----
+const IMG={'limo1':'img/limo1.jpg','limo2':'img/limo2.jpg','rx2':'img/rx2.jpg', 'hl1':'img/hl1.jpg', 'corolla':'img/corolla.jpg', 'camry':'img/camry.jpg', 'hl2':'img/hl2.jpg', 'prado1':'img/prado1.jpg', 'rx1':'img/rx1.jpg', 'accord':'img/accord.jpg', 'prado2':'img/prado2.jpg'};
+const FLEET={
+ saloon:{label:'Saloon',icon:'sedan',cars:[
+  {n:'Toyota Camry',seats:'5 seats',d:'Comfortable and smooth for airport runs and trips around Benin City.',imgs:['camry'],pl:'Per day, with driver',p:'\u20A6100,000 \u2013 \u20A6120,000'},
+  {n:'Toyota Corolla',seats:'5 seats',d:'Easy on space and a good fit for one to three people.',imgs:['corolla'],pl:'Per day, with driver',p:'\u20A6100,000 \u2013 \u20A6120,000'},
+  {n:'Honda Accord',seats:'5 seats',d:'A roomy saloon with a quiet ride for meetings and errands.',imgs:['accord'],pl:'Per day, with driver',p:'\u20A6100,000 \u2013 \u20A6120,000'}]},
+ suv:{label:'SUV',icon:'suv',cars:[
+  {n:'Toyota Highlander',seats:'Up to 7 seats',d:'Space for a family or a group with luggage.',imgs:['hl1','hl2'],pl:'Per day, with driver',p:'\u20A6110,000 \u2013 \u20A6160,000'},
+  {n:'Toyota Land Cruiser Prado',seats:'Up to 7 seats',d:'A tall, strong SUV for longer or rougher roads.',imgs:['prado1','prado2'],pl:'Per day, with driver',p:'\u20A6165,000 \u2013 \u20A6350,000'},
+  {n:'Lexus RX',seats:'5 seats',d:'A smooth, premium SUV for business trips and special days.',imgs:['rx1','rx2'],pl:'Per day, with driver',p:'\u20A6165,000 \u2013 \u20A6350,000'}]},
+ convoy:{label:'Wedding convoy',icon:'exec',cars:[
+  {n:'Stretch Limousine',seats:'Luxury limo',d:'A grand entrance for the bride and groom, with a driver and room to celebrate.',imgs:['limo1','limo2'],pl:'Per day',p:'\u20A6250,000 \u2013 \u20A6550,000'},
+  {n:'Toyota Camry',seats:'5 seats',d:'A clean, smooth saloon for the bride and groom.',imgs:['camry'],pl:'Wedding package, per car',p:'\u20A6150,000 \u2013 \u20A6250,000'},
+  {n:'Lexus RX',seats:'5 seats',d:'A premium SUV that stands out in the convoy.',imgs:['rx1','rx2'],pl:'Wedding package, per car',p:'\u20A6200,000 \u2013 \u20A6500,000'},
+  {n:'Toyota Land Cruiser Prado',seats:'Up to 7 seats',d:'A large SUV to carry family in the convoy.',imgs:['prado1','prado2'],pl:'Wedding package, per car',p:'\u20A6200,000 \u2013 \u20A6500,000'}]}};
+const pic=(shape,hue)=>`<svg viewBox="0 0 300 110" style="filter:hue-rotate(${hue}deg) drop-shadow(0 12px 14px rgba(0,0,0,.5))" role="img" aria-label="Illustration of a ${shape==='exec'?'saloon':shape.startsWith('suv')?'SUV':'saloon'}"><use href="#v-${shape}"/></svg>`;
+function showCars(key){
+ const f=FLEET[key];
+ document.querySelectorAll('#tabs .tab').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.k===key)));
+ const box=$('models');box.replaceChildren();box.classList.toggle('four',f.cars.length===4);$('cnote').hidden=key!=='convoy';
+ f.cars.forEach(m=>{
+  const el=document.createElement('div');el.className='item veh';
+  el.innerHTML='<div class="pic photo"><img><button class="next" type="button"></button></div><h3></h3><span class="seat"></span><div class="price"><small></small><b></b></div><p></p><button class="btn req" type="button">Request this car</button>';
+  let k=0;const im=el.querySelector('img'),nx=el.querySelector('.next');
+  const view=()=>{im.src=IMG[m.imgs[k]];im.alt=m.n+', photo '+(k+1)+' of '+m.imgs.length;nx.textContent=(k+1)+' / '+m.imgs.length+' \u203A';nx.setAttribute('aria-label','Show next photo of '+m.n)};
+  if(m.imgs.length>1){nx.onclick=im.onclick=()=>{k=(k+1)%m.imgs.length;view()};im.style.cursor='pointer'}else nx.hidden=true;
+  view();
+  el.querySelector('h3').textContent=m.n;el.querySelector('.seat').textContent=m.seats;el.querySelector('.price small').textContent=m.pl;el.querySelector('.price b').textContent=m.p;el.querySelector('p').textContent=m.d;
+  el.querySelector('.req').onclick=()=>{
+   const sv=$('service');
+   if(key==='convoy')sv.value='Wedding hire';else if(sv.value==='Wedding hire')sv.value='Daily hire';
+   sv.dispatchEvent(new Event('input',{bubbles:true}));
+   if(key!=='convoy')$('car').value=f.label;
+   $('extra').value='Interested in: '+m.n;
+   $('request').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   setTimeout(()=>$('name').focus({preventScroll:true}),400)};
+  box.append(el)})}
+Object.entries(FLEET).forEach(([k,f])=>{
+ const b=document.createElement('button');b.type='button';b.className='tab';b.dataset.k=k;
+ b.innerHTML=`<svg viewBox="0 0 300 110" aria-hidden="true"><use href="#v-${f.icon}"/></svg><span></span>`;b.lastChild.textContent=f.label;
+ b.onclick=()=>showCars(k);$('tabs').append(b)});
+showCars('saloon');
+
+// ---- RideRight assistant: rule-based, runs in the page, no outside service. It never invents prices, availability or confirmations. ----
+(()=>{
+const WA='2348052052880',OFFICE='0805 205 2880';
+const g=id=>document.getElementById(id);
+const panel=g('cb'),fab=g('cb-fab'),log=g('cb-log'),chipBox=g('cb-chips'),form=g('cb-form'),inp=g('cb-input');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const link=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const MENU=[{l:'Browse Vehicles',k:'vehicles'},{l:'Book a Car',k:'book'},{l:'Airport Transfer',k:'airport'},{l:'Chauffeur Service',k:'driver'},{l:'Talk to an Agent',k:'agent'}];
+const NEXT=[{l:'Book a Car',k:'book'},{l:'Talk to an Agent',k:'agent'}];
+const TYPOS=[[/\bavai?l?a?b?l[ea]\b|\bavaliable\b|\bavailble\b/g,'available'],[/\bair ?po?rt\b/g,'airport'],[/\bwed+ing\b/g,'wedding'],[/\bchauf+[a-z]*\b/g,'chauffeur'],[/\bpls\b/g,'please'],[/\bwat\b/g,'what'],[/\babt\b/g,'about'],[/\bu\b/g,'you'],[/\bhirre?\b/g,'hire'],[/\bprise\b|\bpryce\b/g,'price']];
+const norm=x=>TYPOS.reduce((t,[r,v])=>t.replace(r,v),x.toLowerCase().replace(/\s+/g,' ').trim());
+let book=null,started=false,queue=Promise.resolve();
+
+function add(text,cls){const d=document.createElement('div');d.className='cb-msg '+cls;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight;return d}
+function setChips(list){chipBox.replaceChildren();(list||[]).forEach(c=>{
+ const el=document.createElement(c.href?'a':'button');el.className='cb-chip'+(c.href?' wa':'');el.textContent=c.l;
+ if(c.href){el.href=c.href;el.target='_blank';el.rel='noopener'}else{el.type='button';el.onclick=()=>user(c.l,c.k)}
+ chipBox.append(el)})}
+function say(text,list){queue=queue.then(()=>new Promise(done=>{
+ setChips([]);const d=add('','bot typing');d.innerHTML='<span></span><span></span><span></span>';
+ setTimeout(()=>{d.className='cb-msg bot';d.textContent=text;log.scrollTop=log.scrollHeight;if(list)setChips(list);done()},reduced?0:520)}))}
+
+// ---- topics ----
+function intent(t){
+ if(/deposit|pay online|paystack|how (do|can) i pay|make (a )?payment|pay for/.test(t))return 'pay';
+ if(/complain|refund|dispute|scam|overcharg|money back|charged|damage|accident|stolen|angry|terrible|unhappy|manager|payment|paid/.test(t))return 'escalate';
+ if(/\b(agent|human|representative|speak to|talk to|call me|whatsapp)\b/.test(t))return 'agent';
+ if(/price|cost|how much|\brate|\bfee|cheap|budget|afford|discount|naira|quote/.test(t))return 'price';
+ if(/airport|flight|arrival/.test(t))return 'airport';
+ if(/wedding|convoy|bride|groom|limo/.test(t))return 'wedding';
+ if(/driver|chauffeur|self.?drive|drive myself/.test(t))return 'driver';
+ if(/\b(open|close|opening|closing)\b|what time do you/.test(t))return 'hours';
+ if(/corporate|company|event|occasion|birthday|funeral|road ?trip|long trip|another state|lagos|abuja|outside benin|multiple days|weeks?\b/.test(t))return 'special';
+ if(/available|free on|any car|do you have a car|schedule/.test(t))return 'avail';
+ if(/vehicle|\bcars?\b|suv|saloon|sedan|\bbus\b|\bvan\b|fleet|luxury|economy|family|passenger|seats?\b|people|persons|of us|guests|group/.test(t))return 'vehicles';
+ if(/\bbook|reserve|\brent|\bhire|need a car|want a car/.test(t))return 'book';
+ if(/where|location|address|find you|contact|number|phone/.test(t))return 'contact';
+ if(/requirement|licen[cs]e|document|deposit|policy|policies|insurance|fuel|return|cancel|terms/.test(t))return 'policy';
+ if(/^(hi|hello|hey|howdy|yo|good (morning|afternoon|evening))\b/.test(t))return 'hello';
+ if(/thank|thanks|^ok|okay|great|cool|nice/.test(t))return 'thanks';
+ return null}
+function topic(k,raw){
+ switch(k){
+  case 'vehicles':{const n=+((raw.match(/(\d+)\s*(people|persons|passengers|of us|adults|guests|seats?)/)||[])[1]);
+   let rec='';if(n>=10)rec=' For '+n+' people you will probably need more than one car, so a staff member should plan that with you.';else if(n>=4)rec=' For '+n+' people with luggage an SUV usually gives more room, and the office will confirm the right car for your group.';else if(n>0)rec=' For '+n+(n===1?' person':' people')+' a Saloon is usually enough.';
+   return ['Every car comes with a driver. For everyday trips and airport runs you can ask for a Saloon, for more luggage or passengers an SUV, and weddings use convoys of 3 to 5 cars.'+rec+'\n\nI cannot see which cars are free, so the office confirms the exact car once you send a request.',NEXT]}
+  case 'airport':return ['Yes, we do airport pickups. We need your flight arrival time, the date and your drop-off address. The flight number helps too. The office checks the schedule and replies.',[{l:'Book airport pickup',k:'book-airport'},{l:'Talk to an Agent',k:'agent'}]];
+  case 'wedding':return ['We can hire a convoy of 3 to 5 cars together for weddings, each with a driver. You can ask about a stretch limousine for the couple too, and the office confirms if one is free. A staff member handles every wedding request, so send the date, pickup address and number of cars. December is our busiest month, so ask early.',[{l:'Book wedding hire',k:'book-wedding'},{l:'Talk to an Agent',k:'agent'}]];
+  case 'driver':return ['Every car comes with a driver. We do not offer self-drive. Daily hire covers errands, meetings and visits around town, with the driver for the whole time.',NEXT];
+  case 'price':return ['Sample rates from online Nigerian listings, with a driver, per day: Saloon (Camry, Corolla, Accord) about \u20A6100,000 to \u20A6120,000. SUV (Highlander) about \u20A6110,000 to \u20A6160,000. Premium SUV (Prado, Lexus RX) about \u20A6165,000 to \u20A6350,000. Stretch limousine about \u20A6250,000 to \u20A6550,000. Wedding convoys start around \u20A6500,000 for 3 cars.\n\nThese are guides, not quotes. The office confirms the real price on WhatsApp once they know your date and route.',[{l:'Talk to an Agent',k:'agent'},{l:'Book a Car',k:'book'}]];
+  case 'avail':return ['I cannot see the schedule, so I cannot say if a car is free. Send a request with your date and address, and the office checks and replies. December is busy, so earlier is better.',NEXT];
+  case 'special':return ['Daily hire works for errands and meetings. For company accounts, road trips, events or longer hire, a staff member should arrange it with you so you get the right details.',[{l:'Talk to an Agent',k:'agent'},{l:'Book a Car',k:'book'}]];
+  case 'policy':return ['I do not have the details of rental requirements and policies, so I do not want to guess. A staff member can give you the exact answer on WhatsApp.',[{l:'Talk to an Agent',k:'agent'},{l:'Book a Car',k:'book'}]];
+  case 'pay':return ['Once the office has confirmed your car on WhatsApp, you can pay a \u20A620,000 deposit with Paystack in the Pay your deposit section of this page. Please do not pay before the office confirms.',[{l:'Go to Pay deposit',k:'gopay'},{l:'Talk to an Agent',k:'agent'}]];
+  case 'hours':return ['I do not have the office hours. Message the office on WhatsApp and they will tell you.',[{l:'Talk to an Agent',k:'agent'}]];
+  case 'contact':return ['We are on Airport Road, Benin City. You can reach the office on WhatsApp at '+OFFICE+'.',[{l:'Talk to an Agent',k:'agent'},{l:'Book a Car',k:'book'}]];
+  case 'escalate':return ['I am sorry about that. This needs a staff member, so please message the office on WhatsApp ('+OFFICE+') and they will look into it.',[{l:'Message the office',href:link('Hello RideRight, I need help with an issue: '+raw.slice(0,200))}]];
+  case 'agent':return ['Sure. Tap below to chat with our staff on WhatsApp ('+OFFICE+').',[{l:'Chat on WhatsApp',href:link('Hello RideRight, I was chatting on your website and would like to speak to someone.')}]];
+  case 'hello':return ['Hi! I can help with vehicles, airport pickups, weddings, chauffeur service or a booking request. What do you have in mind?',MENU];
+  case 'thanks':return ['You are welcome. Anything else I can help with?',MENU];
+  default:return ['I am not sure I understood that. I can help with vehicles, airport pickups, weddings, chauffeur service or a booking request, or connect you to our staff on WhatsApp.',MENU]}}
+
+// ---- booking flow: one question at a time ----
+const SVC=[{l:'Airport pickup'},{l:'Wedding hire'},{l:'Daily hire'}];
+const order=d=>['service','name','car','date','time',d.service==='Airport pickup'&&'flight','address',d.service!=='Airport pickup'&&'dest','extra'].filter(Boolean);
+const Q={
+ service:()=>['What do you need the car for?',SVC],
+ name:()=>['Great. What name should I put on the request?'],
+ car:d=>d.service==='Wedding hire'?['How many cars do you need? Wedding convoys use 3 to 5.',[{l:'3'},{l:'4'},{l:'5'}]]:['Which car type would you like?',[{l:'Saloon'},{l:'SUV'},{l:'Not sure'}]],
+ date:()=>['What date do you need it? Any format is fine, like 20 December.'],
+ time:d=>[d.service==='Airport pickup'?'What time does the flight arrive?':'What time should the driver pick you up?'],
+ flight:()=>['Do you have the flight number? It helps the office.',[{l:'Skip'}]],
+ address:d=>[d.service==='Airport pickup'?'What is the drop-off address?':'What is the pickup address?'],
+ dest:d=>[d.service==='Wedding hire'?'Where is the wedding venue?':'Where are you going? An area or place is enough.'],
+ extra:()=>['Anything else the office should know?',[{l:'Nothing else'}]]};
+function startBooking(pre){
+ book={step:'service',data:{}};
+ if(pre){book.data.service=pre;book.step='name'}
+ say(pre?'Happy to help with '+pre.toLowerCase()+'. I will ask a few quick questions, one at a time.':'Happy to help. I will ask a few quick questions, one at a time, then you can send the request to our office.');
+ ask()}
+function ask(){const [q,c]=Q[book.step](book.data);say(q,c)}
+function advance(text){
+ const s=book.step,d=book.data,t=norm(text);
+ if(s==='service'){const v=/airport|flight|pick/.test(t)?'Airport pickup':/wedding|convoy/.test(t)?'Wedding hire':/daily|day|hour|errand|meeting|around/.test(t)?'Daily hire':null;
+  if(!v){say('Which one is closest: airport pickup, wedding hire or daily hire?',SVC);return}d.service=v}
+ else if(s==='car'&&d.service==='Wedding hire'){const m=t.match(/[3-5]/);if(!m){say('Wedding convoys use 3 to 5 cars. How many do you need?',[{l:'3'},{l:'4'},{l:'5'}]);return}d.car=m[0]+' cars'}
+ else if(s==='car'){d.car=/suv/.test(t)?'SUV':/saloon|sedan|salon/.test(t)?'Saloon':'Not sure, office to advise'}
+ else if(s==='flight'||s==='extra'){d[s]=/^(skip|nothing else|no|none|nope|nothing)$/.test(t)?'':text.trim()}
+ else d[s]=text.trim();
+ const o=order(d),i=o.indexOf(s);
+ if(i+1<o.length){book.step=o[i+1];ask()}else finish()}
+function finish(){
+ const d=book.data,air=d.service==='Airport pickup',wed=d.service==='Wedding hire';
+ const same=/\b(today|tonight|now|asap|immediately)\b/i.test(d.date),flag=wed||same;
+ const info=['Name: '+d.name,'Service: '+d.service,(wed?'Number of cars: ':'Car type: ')+d.car,'Date: '+d.date,(air?'Flight arrival time: ':'Pickup time: ')+d.time,air&&d.flight?'Flight number: '+d.flight:'',(air?'Drop-off address: ':'Pickup address: ')+d.address,!air?'Destination: '+d.dest:'',d.extra?'Notes: '+d.extra:'','Driver: included'].filter(Boolean);
+ const msg=['RideRight car request (from website assistant)',...info,flag?'NEEDS STAFF ATTENTION':'','Please check the schedule and reply.'].filter(Boolean).join('\n');
+ try{window.RRStore&&RRStore.addRequest({source:'chat',name:d.name||'',phone:'',service:d.service,vehicleType:/^(SUV|Saloon)$/.test(d.car||'')?d.car:'',vehicleName:wed?d.car:'',pickup:air?'Benin Airport':(d.address||''),destination:air?(d.address||''):(d.dest||''),date:d.date||'',time:d.time||'',note:[air&&d.flight?'Flight '+d.flight:'',d.extra].filter(Boolean).join('. ')})}catch(_){}
+ book=null;
+ say('Thanks! Here is your request:\n\n'+info.join('\n'));
+ say('This is not a confirmed booking yet. Tap below to send it to our office on WhatsApp. A staff member will check the schedule and reply.'+(flag?' Because this is a '+(wed?'wedding':'same-day')+' request, a staff member will handle it personally.':''),[{l:'Send on WhatsApp',href:link(msg)},{l:'Start over',k:'restart'},{l:'Talk to an Agent',k:'agent'}])}
+
+// ---- routing ----
+const INFO=['price','avail','driver','policy','hours','agent','escalate','contact','special'];
+const FREE=['name','address','dest','extra','flight','date','time'];
+function user(text,key){
+ add(text,'me');setChips([]);
+ if(key==='gopay'){open(false);g('pay').scrollIntoView({behavior:reduced?'auto':'smooth'});return}
+ const t=norm(text);
+ if(key==='restart'){startBooking();return}
+ if(key==='book-airport'){startBooking('Airport pickup');return}
+ if(key==='book-wedding'){startBooking('Wedding hire');return}
+ if(book){
+  if(/^(cancel|stop|restart|start over|quit|exit)$/.test(t)){book=null;say('No problem, I have cleared that request. What would you like to do next?',MENU);return}
+  const k=key||intent(t);
+  if(k&&INFO.includes(k)&&(key||!FREE.includes(book.step)||t.includes('?'))){const [a,c]=topic(k,text);say(a,k==='agent'||k==='escalate'?c:undefined);ask();return}
+  advance(text);return}
+ const k=key||intent(t);
+ if(k==='book'){startBooking();return}
+ const [a,c]=topic(k,text);say(a,c)}
+
+function open(v){panel.hidden=!v;fab.hidden=v;fab.setAttribute('aria-expanded',String(v));
+ if(v){if(!started){started=true;say('Hi! Welcome to Ride Right Car Hire 🚗\nLooking for a ride? I can help you find the perfect vehicle, check rental options or assist you with a booking. What do you have in mind?',MENU)}
+  if(matchMedia('(pointer:fine)').matches)inp.focus()}else fab.focus()}
+fab.onclick=()=>open(true);g('cb-x').onclick=()=>open(false);
+panel.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+form.addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';user(t)});
+})();
+// ---- Paystack deposit: test mode, public key only (never put a secret key in a website) ----
+(()=>{
+const PK='pk_test_277cf136a752277560c67c2c225915249f31694c',DEPOSIT=20000;
+const g=id=>document.getElementById(id),box=g('paymsg');
+const say=(t,err)=>{box.textContent=t;box.classList.toggle('err',!!err)};
+const loadPS=()=>new Promise((ok,fail)=>{if(window.PaystackPop)return ok();const sc=document.createElement('script');sc.src='https://js.paystack.co/v1/inline.js';sc.onload=ok;sc.onerror=fail;document.head.append(sc)});
+g('payf').addEventListener('submit',e=>{
+ e.preventDefault();g('paywa').hidden=true;
+ const name=g('pname').value.trim(),email=g('pemail').value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){say('Please enter your name and a valid email address.',true);return}
+ say('Opening Paystack...');
+ loadPS().then(()=>{
+  PaystackPop.setup({key:PK,email,amount:DEPOSIT*100,currency:'NGN',ref:'RR'+Date.now(),
+   metadata:{custom_fields:[{display_name:'Customer name',variable_name:'customer_name',value:name}]},
+   callback:function(r){
+    say('Payment received. Your Paystack reference is '+r.reference+'. Please tell the office.');
+    const w=g('paywa');w.href='https://wa.me/2348052052880?text='+encodeURIComponent('Hello RideRight, I paid my deposit. Name: '+name+'. Paystack reference: '+r.reference);w.hidden=false},
+   onClose:function(){say('The payment window was closed. No money was taken.')}}).openIframe();
+ }).catch(()=>say('The payment window could not load here. Open the site file online, for example on Netlify, and try again.',true));
+});
+})();
+update();
+</script>
+</body></html>
